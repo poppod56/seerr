@@ -49,7 +49,8 @@ class PreparedEmail extends Email {
         },
       },
       send: true,
-      transport: transport,
+      // nodemailer 10 ships its own typings that clash with @types/email-templates; runtime API is the same
+      transport: transport as unknown as Email.EmailConfig['transport'],
       preview: false,
     });
   }
